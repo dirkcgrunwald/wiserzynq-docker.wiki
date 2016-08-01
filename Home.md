@@ -1,14 +1,14 @@
 **Docker based cloud service that automates image building targeting the Xilinx Zynq processor and Analog Devices integrated radio chips (RFICs).**
 
 ## Architecture
-This Synthesizing Cloud Service includes four modules: Web Frontend, Swarm Cluster Scheduling, Vivado Docker Image and Authentication Service.
+This Synthesizing Cloud Service includes four modules: Web Frontend, Swarm Cluster Scheduling, Vivado Docker and Authentication Service.
 
 //TODO: picture of overview of how these four modules interact
 
-* The Web frontend provides a Restful API's for user to interact with our cloud service. It authenticates through the ldap service and encrypted with HTTPS protocol. 
-* The Swarm Cluster module
-* The Vivado Docker Image
-* The Authentication Service
+* The Web frontend provides a Restful API's for user to interact with our cloud service. It authenticates through the ldap service and requests are encrypted with HTTPS protocol. Temporary files like config file and returned tarball will be stored at [Redis](http://redis.io) Database. The web frontend launch docker machines through the Swarm module with client program called docker-machine. 
+* The Swarm Cluster module provides a cluster of servers to process user request and store the result in the Redis Database. Internally it creates [docker](https://www.docker.com) containers in a cluster of virtual machines that's launched in an [OpenStack]{http://www.openstack.org} cluster. Swarm pulls images from the vivid docker .In the [Swarm Directory](https://github.com/dirkcgrunwald/wiserzynq-docker/tree/master/swarm), we provide scripts to launch VM's to the swarm pool. 
+* The Vivado Docker includes a private docker registry, docker images with vivido software installed and a license manager that distributes Xilinx licenses to docker containers in the Swarm Cluster.
+* The Authentication Service is a ldap service that provides authentication services for the Web Frontend. One can refer to [openldap](https://help.ubuntu.com/lts/serverguide/openldap-server.html) for instructions on how to deploy on Ubuntu.
 
 ## Deployment Instructions
 
