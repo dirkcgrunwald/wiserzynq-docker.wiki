@@ -14,7 +14,7 @@ Swarm Cluster setup includes client side docker-machine, swarm cluster launching
 
     `docker run swarm create`
 
-* Launch VM's to swarm cluster
+* Launch VM's to swarm cluster(replace ${TOKEN} with $swarm_id above and ${USER} and ${passwd} with your own login credentials to the private docker registry)
 
     `./add_new_agent.sh`
 
@@ -27,6 +27,7 @@ Swarm Cluster setup includes client side docker-machine, swarm cluster launching
     `eval $(docker-machine env --swarm swarm-master)`
 
 **FAQ**
+
 1. swarm master doesn't discover new nodes even if the remote discover server list it.
 
     Check if the remote server has the new node config(replace $swarm_id with your own)
