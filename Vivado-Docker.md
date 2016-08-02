@@ -11,41 +11,43 @@ steps are to set up X11 forwarding.
 
 Download Vivado [here](http://www.xilinx.com/support/download.html).
 
-1. Turn off the access control so that anyone can connect to the host x11 server.
+**Steps:**
 
-`xhost +`
+* Turn off the access control so that anyone can connect to the host x11 server.
 
-2. Launch docker container(replace $PATH_TO_VIVAODI_FILE with the path to the downloaded vivado file)
+    `xhost +`
 
-`sudo docker run -it --name=vivado-base -v $PATH_TO_VIVAODI_FILE:/mnt  -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$DISPLAY ubuntu:14.04 /bin/bash`
+* Launch docker container(replace $PATH_TO_VIVAODI_FILE with the path to the downloaded vivado file)
 
-3. Install library in the docker container
+    `sudo docker run -it --name=vivado-base -v $PATH_TO_VIVAODI_FILE:/mnt  -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$DISPLAY ubuntu:14.04 /bin/bash`
 
-`sudo apt-get update && apt-get install libxtst6 libxrender1 libxi6 git unit`
+* Install library in the docker container
+
+    `sudo apt-get update && apt-get install libxtst6 libxrender1 libxi6 git unit`
 
 
-4. Run setup
+* Run setup
 
-`./xsetup`
+    `./xsetup`
 
-5. Change permission(replace the $version with vivado version, e.g. 2014.4)
+* Change permission(replace the $version with vivado version, e.g. 2014.4)
 
-`chmod -R a+rw /opt/Xilinx/Vivado/$version`
+    `chmod -R a+rw /opt/Xilinx/Vivado/$version`
 
-6. Commit docker change(replace the $version with vivado version, e.g. 2014.4)
+* Commit docker change(replace the $version with vivado version, e.g. 2014.4)
 
-`sudo docker commit vivado-base vivado-base${version}:1.0`
+    `sudo docker commit vivado-base vivado-base${version}:1.0`
 
 ### Create vivado-build image
 This step is to create docker image based on vivado-base for authentication, permission etc.
 
-1. Create bitbucket account for the cloud service [here](https://bitbucket.org)
+* Create bitbucket account for the cloud service [here](https://bitbucket.org)
 
-2. Generate ssh keys for the bitbucket and store the keys as id_rsa, id_rsa.pub in sshkeys directory
+* Generate ssh keys for the bitbucket and store the keys as id_rsa, id_rsa.pub in sshkeys directory
 
-3. Run setup(replace $version with vivado version and $registryIP with docker private registry IP)
+* Run setup(replace $version with vivado version and $registryIP with docker private registry IP)
 
-`./setup $version $registryIP`
+    `./setup $version $registryIP`
 
 **Note: run setup.sh script in web front at first to initialize redis clients.**
 
@@ -62,6 +64,6 @@ It only involves codes in ${project}/zync-lm.
 
 	/vivado/build: mounting volume path
 
-2. what is the ENV directory
+2. what is the ENV directory?
 
-	It is used in chpst command in the entrypoint.sh to adjust correct HOME environment  
+	It is used in chpst command in the entrypoint.sh to adjust correct $HOME environment variable
