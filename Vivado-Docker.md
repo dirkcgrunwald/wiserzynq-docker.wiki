@@ -39,7 +39,7 @@ Download Vivado [here](http://www.xilinx.com/support/download.html).
 2. Create vivado-build image
 This step is to create docker image based on vivado-base for authentication, permission etc.
 
-2.1 Create bitbucket account for the cloud service[here](https://bitbucket.org)
+2.1 Create bitbucket account for the cloud service [here](https://bitbucket.org)
 
 2.2 Generate ssh keys for the bitbucket and store the keys as id_rsa, id_rsa.pub in sshkeys directory
 
