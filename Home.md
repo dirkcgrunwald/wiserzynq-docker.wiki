@@ -11,8 +11,8 @@ This Synthesizing Cloud Service includes four modules: Web Frontend, Swarm Clust
 ## Deployment Instructions
 Here, We talk about how to deploy the following three modules: Web Frontend, Swarm Cluster Scheduling, Vivado Docker. Authentication Service deployment like LDAP is not covered here(refer to the above link).
 
-1. Create vivado docker images following the instructions in [vivado](Vivado Image Build) and push to private docker registry 
+1. Vivado Docker: Create vivado docker images following the instructions in [here](Vivado Docker) and push to private docker registry. 
 
-2. Set up swarm cluster following the instructions in [swarm](Swarm Setup).
+2. Swarm Cluster Scheduling: Set up swarm cluster following the instructions in [here](Swarm Setup).
 
-3. Launch Web Service following the instructions in [webfront](WebFront Service).
+3. Web Frontend: Launch Web Service following the instructions in [here](WebFront Service).
