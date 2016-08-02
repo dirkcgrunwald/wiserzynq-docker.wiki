@@ -9,6 +9,7 @@ This Synthesizing Cloud Service includes four modules: Web Frontend, Swarm Clust
 * The Authentication Service is a ldap service that provides authentication services for the Web Frontend. One can refer to [openldap](https://help.ubuntu.com/lts/serverguide/openldap-server.html) for instructions on how to deploy on Ubuntu system.
 
 ## Deployment Instructions
+Here, We talk about how to deploy the following three modules: Web Frontend, Swarm Cluster Scheduling, Vivado Docker. Authentication Service deployment like LDAP is not covered here(refer to the above link).
 
 1. Create vivado docker images following the instructions in [vivado](Vivado Image Build) and push to private docker registry 
 
